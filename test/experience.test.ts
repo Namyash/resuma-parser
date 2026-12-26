@@ -99,6 +99,13 @@ describe("titleCompanyPlace", () => {
     expect(titleCompanyPlace(linesOf("Acme Corp | Project Manager"), NOW)).toMatchObject({ title: "Project Manager", company: "Acme Corp" });
   });
 
+  it("reads title, company and place written with commas on one line", () => {
+    expect(titleCompanyPlace(linesOf("Head Chef, Harbour Bistro, Portland, OR   Mar 2019 – Present"), NOW)).toEqual({ title: "Head Chef", company: "Harbour Bistro", location: "Portland, OR" });
+    expect(titleCompanyPlace(linesOf("Staff Nurse, City Hospital, Leeds, England"), NOW)).toEqual({ title: "Staff Nurse", company: "City Hospital", location: "Leeds, England" });
+    // The organisation may come first.
+    expect(titleCompanyPlace(linesOf("Lakeside Hotels Ltd, Sous Chef, Portland, OR"), NOW)).toEqual({ title: "Sous Chef", company: "Lakeside Hotels Ltd", location: "Portland, OR" });
+  });
+
   it("takes the piece written next to the place as the company", () => {
     expect(titleCompanyPlace(linesOf("Greenfield Farms, Ames, IA\nFarm Hand"), NOW)).toMatchObject({ title: "Farm Hand", company: "Greenfield Farms", location: "Ames, IA" });
   });
