@@ -344,8 +344,13 @@ function headingPiecesOf(heading: readonly Line[], now: Date): HeadingPieces {
   // taken for a place, and one with a single piece written "A, B" names both in it.
   if (!entities.length && places.length) entities.push(places.shift()!);
   if (entities.length === 1 && entities[0]!.text.includes(", ") && !saidAt) {
-    const [first, ...rest] = entities[0]!.text.split(/,\s+/);
-    entities.splice(0, 1, { text: first!, line: entities[0]!.line }, { text: rest.join(", "), line: entities[0]!.line });
+    const line = entities[0]!.line;
+    const [first, ...others] = entities[0]!.text.split(/,\s+/);
+    const rest = others.join(", ");
+    // "Title, Company, City, Region": the place still ends the second name, unless the heading gives one elsewhere.
+    const [name, place] = places.length ? [rest, null] : splitTrailingPlace(rest, false, now);
+    entities.splice(0, 1, { text: first!, line }, { text: name, line });
+    if (place) places.push({ text: place, line });
   }
   return { entities, places, saidAt };
 }
