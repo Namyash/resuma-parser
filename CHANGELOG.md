@@ -3,6 +3,13 @@
 All notable changes to this project are written here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- A job written on one line with commas ("Head Chef, Harbour Bistro, Portland, OR") now gives the place as `location`
+  instead of leaving it in `company`.
+
 ## [0.3.0] - 2026-12-14
 
 ### Changed
